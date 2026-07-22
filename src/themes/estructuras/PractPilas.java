@@ -25,7 +25,24 @@ public class PractPilas {
         return true;
     }
 
+    public static boolean esBalanceado2(String expresion) {
+        Deque<Character> pila = new ArrayDeque<>();
+        for(char c : expresion.toCharArray()) {
+            if(c == '(' || c == '[' || c == '{'  ) {
+                pila.push(c);
+            } else if( (c == ')' || c == ']' || c == '}' ) &&  pila.isEmpty()) {
+                return false;
+            } else if(c == ')' || c == ']' || c == '}') {
+                char cc = pila.pop();
+                if (c == ')' && cc != '(') return false;
+                if (c == ']' && cc != '[') return false;
+                if (c == '}' && cc != '{') return false;
+            }
+        }
+        return pila.isEmpty();
+    }
+
     public static void main(String[] args) {
-        System.out.println(esBalanceado(")("));
+        System.out.println(esBalanceado2("({[}})"));
     }
 }
