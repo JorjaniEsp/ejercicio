@@ -1,7 +1,7 @@
 package themes.estructuras;
 
 import java.util.ArrayDeque;
-import java.util.Deque;
+import java.util.*;
 
 public class PractPilas {
 
@@ -40,6 +40,18 @@ public class PractPilas {
             }
         }
         return pila.isEmpty();
+    }
+
+    public static Queue<Integer> invertirCola(Queue<Integer> cola) {
+        Deque<Integer> pila = new ArrayDeque<>();
+        for(int i = 0; i < cola.size(); i++) {
+            pila.push(cola.poll());
+        }
+
+        for(int i = 0; i < pila.size(); i++) {
+            cola.offer(pila.pop());
+        }
+        return cola;
     }
 
     public static void main(String[] args) {
